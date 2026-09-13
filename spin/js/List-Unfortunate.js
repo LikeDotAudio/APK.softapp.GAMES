@@ -1,3 +1,0 @@
-// Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
-// MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
-const unfortunateList = ["Pickle Juice Shot", "Spoonful of Mustard", "Ranch Dip Hour", "Mystery Sandwich", "Cucumber Straw", "Hot Sauce Bread", "Raw Onion Apple", "Measuring Spoon Drink", "Orange Juice Cereal", "Suicide Soda Mix", "Lemon Wedge Face", "Baby Food Buffet", "Salt Water Gulp", "PB & Pickle Cracker", "Soy Sauce Milk", "Cold Butter Bite", "Mayo Spoonful", "Lukewarm Water Day", "Non-dominant Hand Meal", "No Hands Pudding"];
