@@ -1,0 +1,21 @@
+[submodule "GAME.AmazonNameGen"]
+	path = GAME.AmazonNameGen
+	url = https://github.com/LikeDotAudio/APK.softapp.GAME.AmazonNameGen.git
+[submodule "GAME.bingo"]
+	path = GAME.bingo
+	url = https://github.com/LikeDotAudio/APK.softapp.GAME.bingo.git
+[submodule "GAME.BingoCard"]
+	path = GAME.BingoCard
+	url = https://github.com/LikeDotAudio/APK.softapp.GAME.BingoCard.git
+[submodule "GAME.coaster"]
+	path = GAME.coaster
+	url = https://github.com/LikeDotAudio/APK.softapp.GAME.coaster.git
+[submodule "GAME.dragon"]
+	path = GAME.dragon
+	url = https://github.com/LikeDotAudio/APK.softapp.GAME.dragon.git
+[submodule "GAME.spin"]
+	path = GAME.spin
+	url = https://github.com/LikeDotAudio/APK.softapp.GAME.spin.git
+[submodule "GAME.XandO"]
+	path = GAME.XandO
+	url = https://github.com/LikeDotAudio/APK.softapp.GAME.XandO.git
