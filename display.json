@@ -1,7 +1,7 @@
 {
   "name": "Games",
   "category": "GAMES",
-  "icon": "\ud83d\udcc1",
-  "description": "System Application component for APK.audio ecosystem.",
-  "entry": "main.py"
+  "icon": "🎲",
+  "description": "Seven small browser games (bingo caller and cards, name generator, coaster, dragon, spinner, noughts and crosses). A folder of games: each GAME.* has its own display.json and index.html, and this folder has no entry of its own.",
+  "tech": "folder"
 }
