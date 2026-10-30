@@ -12,14 +12,14 @@ This repo has no code of its own. It holds:
 - `display.json` — the folder's own manifest (`category: "GAMES"`), which the OS app tree (`OS/system/project-apps.json`) lists as a folder entry.
 - This README.
 
-Each game is a self-contained page: an `index.html` (GAME.spin adds `css/` and `js/`), a `display.json` that puts it on the launcher, and a README. None of them talks to the bus, fetches data or needs a build. The launcher opens a game as a `kind: "web"` window: the OS frames the manifest's `app` path (`APK:Softapps/GAMES/GAME.<name>/index.html`) in an iframe (`OS/Apps/Web/mount-web-app/mount-web-app.js`).
+Each game is a self-contained page: an `index.html` (GAME.spin adds `css/` and `js/`), a `display.json` that puts it on the launcher, and a README. None needs a build. Only the bingo pair touches the bus: the caller publishes its draw retained on `APK.audio/Games/Bingo/Drawn` and the cards subscribe, when a bench broker is reachable. The launcher opens a game as a `kind: "web"` window: the OS frames the manifest's `app` path (`APK:Softapps/GAMES/GAME.<name>/index.html`) in an iframe (`OS/Apps/Web/mount-web-app/mount-web-app.js`).
 
 | Submodule | Launcher name | `id` | Sub-group | What it is (from its `display.json`) |
 | :-- | :-- | :-- | :-- | :-- |
 | `GAME.AmazonNameGen` | Name Generator 🎰 | `AmazonNameGen` | Chance | A slot machine for pronounceable brand names from tables of onsets, vowel cores and codas |
 | `GAME.bingo` | Bingo Caller 🎱 | `Games_Bingo` | Chance | A hall bingo console: 75-lamp flashboard, blower, countdown, traditional calls |
 | `GAME.BingoCard` | Bingo Cards 🎟️ | `Games_BingoCard` | Chance | Three 5×5 cards to dab, four win conditions, CSV export — the card half of Bingo Caller |
-| `GAME.spin` | Spin 🎡 | `Games_Spin` | Chance | A 100-slice prize drum flicked with the mouse, from a pasted list or three built-in lists |
+| `GAME.spin` | Spin 🎡 | `Games_Spin` | Chance | A prize drum of 48–100 slices (one per entry) flicked with the mouse, from a pasted list or three built-in lists |
 | `GAME.coaster` | Diamond Coaster 🎢 | `Games_Coaster` | Arcade | Name yourself, shop an emoji boutique, ride a coaster whose track follows what you wear |
 | `GAME.dragon` | Dragon Tycoon 🐉 | `Games_Dragon` | Arcade | A 400×400 canvas arena collecting elemental boxes |
 | `GAME.XandO` | Tic-Tac-Toe ⭕ | `Games_XandO` | Board | Tic-tac-toe with scanned, hand-drawn tokens on a photographed card |
@@ -33,13 +33,14 @@ All seven use launcher group `Games`, `kind: "web"`, `class: "artifact"` and `au
 - **Web Portal Entry**: Launch Pad → *Games* → Chance / Arcade / Board.
 - **Run one on its own**: open its `index.html` in a browser; there is nothing to install.
 - **Clone with the games**: `git submodule update --init` in this folder.
+- **Wiki**: [Documentation/README.md](Documentation/README.md) — [principles](Documentation/🏛Philosophy/PRINCIPLES.md), [architecture](Documentation/🧩Manual%20and%20Artifacts/ARCHITECTURE.md), [delivery](Documentation/🌍Publishing/DELIVERY.md).
 - **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.GAMES
 
 ---
 
 ## 🧭 Philosophy
 
-- **One page, no build, nothing on the bus.** Every game is a file you can open directly (`GAME.*/index.html`); none imports a framework or publishes a topic, so a game can never be the thing between a person and a change to the bench.
+- **One page, no build.** Every game is a file you can open directly (`GAME.*/index.html`); none imports a framework. The one bus topic, the bingo draw, is game state between two pages; no game can be the thing between a person and a change to the bench.
 - **A repo per game, a group per folder.** Each game keeps its own history and remote; this repo only gathers them (`.gitmodules`), the same nesting the rest of the Softapps tree uses.
 - **The manifest is the registration.** A game reaches the launcher through its own `display.json` (`group`, `subGroup`, `app`), not through a list kept here.
 
