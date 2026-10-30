@@ -12,4 +12,4 @@ Is `GAMES` deployed? Written by `.apk.scripts/smoke.py` from the module's own sh
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/GAMES`
 
-<!-- smoke:sig ba59920b62a9 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig 8ba46880dd6b since 2026-10-30 12:51 EDT -->
