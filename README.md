@@ -1,24 +1,50 @@
 # Games (`GAMES`)
 
-> **Type**: `web` Softapp Launcher Manifest Entry  
-> **Target App Route**: `N/A`
+> 🎲 The **Games** group of the APK.audio Softapps: a parent repo that holds seven small browser games, each one its own git repo registered here as a submodule.
 
 ---
 
-## 📌 Architectural Purpose & Role
+## 📌 What this repo is
 
-This directory serves as a **Softapp Launcher & Manifest Declaration** for the APK.audio WebPortal launcher.
+This repo has no code of its own. It holds:
 
-### Why this directory contains no standalone executable source code:
-- **UI & Frontend Implementation**: Built directly within the consolidated Single-Page Application (SPA) frontend in [`Scanalyzer.Like.audio`](../SCANALYZER.Like.audio/Web_Front) and loaded via deep-link routes (e.g. `N/A`).
-- **Backend / DSP Engine**: Feature extraction and data processing are handled by high-performance Rust WASM engines in `oaRustCore` or centralized Python MQTT storage services.
-- **Manifest Definition**: This folder registers `Games` on the WebPortal launch grid via `display.json`.
+- `.gitmodules` — the seven `GAME.*` submodules, each at `https://github.com/LikeDotAudio/APK.softapp.GAME.<name>.git`.
+- `display.json` — the folder's own manifest (`category: "GAMES"`), which the OS app tree (`OS/system/project-apps.json`) lists as a folder entry.
+- This README.
+
+Each game is a self-contained page: an `index.html` (GAME.spin adds `css/` and `js/`), a `display.json` that puts it on the launcher, and a README. None of them talks to the bus, fetches data or needs a build. The launcher opens a game as a `kind: "web"` window: the OS frames the manifest's `app` path (`APK:Softapps/GAMES/GAME.<name>/index.html`) in an iframe (`OS/Apps/Web/mount-web-app/mount-web-app.js`).
+
+| Submodule | Launcher name | `id` | Sub-group | What it is (from its `display.json`) |
+| :-- | :-- | :-- | :-- | :-- |
+| `GAME.AmazonNameGen` | Name Generator 🎰 | `AmazonNameGen` | Chance | A slot machine for pronounceable brand names from tables of onsets, vowel cores and codas |
+| `GAME.bingo` | Bingo Caller 🎱 | `Games_Bingo` | Chance | A hall bingo console: 75-lamp flashboard, blower, countdown, traditional calls |
+| `GAME.BingoCard` | Bingo Cards 🎟️ | `Games_BingoCard` | Chance | Three 5×5 cards to dab, four win conditions, CSV export — the card half of Bingo Caller |
+| `GAME.spin` | Spin 🎡 | `Games_Spin` | Chance | A 100-slice prize drum flicked with the mouse, from a pasted list or three built-in lists |
+| `GAME.coaster` | Diamond Coaster 🎢 | `Games_Coaster` | Arcade | Name yourself, shop an emoji boutique, ride a coaster whose track follows what you wear |
+| `GAME.dragon` | Dragon Tycoon 🐉 | `Games_Dragon` | Arcade | A 400×400 canvas arena collecting elemental boxes |
+| `GAME.XandO` | Tic-Tac-Toe ⭕ | `Games_XandO` | Board | Tic-tac-toe with scanned, hand-drawn tokens on a photographed card |
+
+All seven use launcher group `Games`, `kind: "web"`, `class: "artifact"` and `autostart: false`.
 
 ---
 
-## ⚙️ Manifest Metadata
+## 🚀 Usage
 
-- **Description**: System Application component for APK.audio ecosystem.
-- **Arrays In**: `[]`
-- **Data Out**: `[]`
-- **Data Channels**: `[]`
+- **Web Portal Entry**: Launch Pad → *Games* → Chance / Arcade / Board.
+- **Run one on its own**: open its `index.html` in a browser; there is nothing to install.
+- **Clone with the games**: `git submodule update --init` in this folder.
+- **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.GAMES
+
+---
+
+## 🧭 Philosophy
+
+- **One page, no build, nothing on the bus.** Every game is a file you can open directly (`GAME.*/index.html`); none imports a framework or publishes a topic, so a game can never be the thing between a person and a change to the bench.
+- **A repo per game, a group per folder.** Each game keeps its own history and remote; this repo only gathers them (`.gitmodules`), the same nesting the rest of the Softapps tree uses.
+- **The manifest is the registration.** A game reaches the launcher through its own `display.json` (`group`, `subGroup`, `app`), not through a list kept here.
+
+---
+
+## 🗺 Plans
+
+None in this repo. Plans live in `Documentation/🛣Roadmap/roadmap.htm` of the APK.audio repo.
