@@ -54,13 +54,14 @@ async function open(game, { bus, localStorage }) {
     return (src) => vm.runInContext(src, ctx);
 }
 
-test('both halves carry the same contract bundle, key and TTL', () => {
+test('both halves carry the same contract bundle and take key, TTL and topic from it', () => {
     assert.equal(CALLER.contract, CARDS.contract, 'vendored apk-contracts.global.js differ: re-run .apk.scripts/vendor_contract_web.py on both');
-    const key = (s) => s.match(/const DRAWN_KEY = '([^']+)'/)[1];
-    const ttl = (s) => s.match(/const DRAWN_TTL_MS = ([^;]+);/)[1].replace(/\s+/g, '');
-    assert.equal(key(CALLER.html), key(CARDS.html));
-    assert.equal(ttl(CALLER.html), ttl(CARDS.html));
-    for (const h of [CALLER.html, CARDS.html]) assert.match(h, /const DRAWN_TOPIC = Drawn\.Topics\.games\.bingoDrawn\(\);/);
+    for (const h of [CALLER.html, CARDS.html]) {
+        assert.match(h, /const DRAWN_KEY = Drawn\.BINGO_DRAWN_STORAGE_KEY;/);
+        assert.match(h, /const DRAWN_TOPIC = Drawn\.Topics\.games\.bingoDrawn\(\);/);
+        assert.match(h, /Drawn\.bingoDrawnIsLive\(/);
+        assert.doesNotMatch(h, /DRAWN_TTL_MS|'apk\.games\.bingo\.drawn'/);
+    }
 });
 
 test('over the bus: the cards read exactly what the caller drew (another machine)', async () => {
