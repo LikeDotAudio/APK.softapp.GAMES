@@ -14,7 +14,7 @@ This repo has no code of its own. It holds:
 
 Each game is a self-contained page: an `index.html` (GAME.spin adds `css/` and `js/`), a `display.json` that puts it on the launcher, and a README. None needs a build. Only the bingo pair touches the bus: the caller publishes its draw (the root `contracts/` BingoDrawn, `schemaVersion: 1`) retained on `APK.audio/Games/Bingo/Drawn` and the cards subscribe, through the shell's one softapp bus helper `/FrontEnd/shared/apk-bus.js`, when a bench broker is reachable.
 
-**Test the group:** `node --test` in this folder runs every child's own tests plus the parent's `test/manifests.test.js` (every `display.json` is a launcher tile, every inline script parses, every local script exists) and `test/bingo-pair.test.js` (the real caller and the real cards, end to end over an in-memory broker and over shared `localStorage`). The launcher opens a game as a `kind: "web"` window: the OS frames the manifest's `app` path (`APK:Softapps/GAMES/GAME.<name>/index.html`) in an iframe (`OS/Apps/Web/mount-web-app/mount-web-app.js`).
+**Test the group:** `node --test` in this folder runs every child's own tests plus the parent's `_tests/manifests.test.js` (every `display.json` is a launcher tile, every inline script parses, every local script exists) and `_tests/bingo-pair.test.js` (the real caller and the real cards, end to end over an in-memory broker and over shared `localStorage`). The launcher opens a game as a `kind: "web"` window: the OS frames the manifest's `app` path (`APK:Softapps/GAMES/GAME.<name>/index.html`) in an iframe (`OS/Apps/Web/mount-web-app/mount-web-app.js`).
 
 | Submodule | Launcher name | `id` | Sub-group | What it is (from its `display.json`) |
 | :-- | :-- | :-- | :-- | :-- |
