@@ -20,3 +20,6 @@ GAMES is the folder of seven softapp tiles (Games group) in the APK:OS Launch Pa
 - **No tests or CI in the group** — every child now has a `node --test` suite (AmazonNameGen 5, bingo 9, BingoCard 12, coaster 12, dragon 6, spin 6, XandO 5). CI: none by house rule; the single command is `node --test` here.
 - **Child pointers** — this commit bumps all seven submodules to their audit-remediation commits.
 - **Bingo pair's key and TTL from the contract** (e9371df) — `_tests/bingo-pair.test.js` asserts both pages read `BINGO_DRAWN_STORAGE_KEY`, `bingoDrawnIsLive` and the topic from the vendored contract (the children's change, see their DELIVERY). Later pointer bumps carry only contract re-vendors. Verified: `node --test` here 76/76 (2026-10-31).
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
