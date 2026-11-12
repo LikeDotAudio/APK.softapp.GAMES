@@ -4,12 +4,12 @@ Is `GAMES` deployed? Written by `.apk.scripts/smoke.py` from the module's own sh
 
 ← [Wiki home](../README.md)
 
-**❌ FAIL** — 0/1 checks, since 2026-11-12 00:16 EST
+**✅ PASS** — 1/1 checks, since 2026-11-12 00:40 EST
 
 | Check | Target | Result | Detail |
 |---|---|---|---|
-| pushed | [APK.softapp.GAMES](https://github.com/LikeDotAudio/APK.softapp.GAMES.git) | ❌ | 1 commit(s) not pushed |
+| pushed | [APK.softapp.GAMES](https://github.com/LikeDotAudio/APK.softapp.GAMES.git) | ✅ | HEAD is on origin |
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/GAMES`
 
-<!-- smoke:sig 8f2ffb302041 since 2026-11-12 00:16 EST -->
+<!-- smoke:sig 8ba46880dd6b since 2026-11-12 00:40 EST -->
